@@ -170,7 +170,7 @@ object Extract {
         n.getLargeIcon()?.let { return it }
         if (Build.VERSION.SDK_INT >= 30) {
             @Suppress("DEPRECATION")
-            (ex.getParcelable<Parcelable>(Notification.EXTRA_CONVERSATION_ICON) as? Icon)?.let { return it }
+            (ex.getParcelable<Parcelable>("android.conversationIcon") as? Icon)?.let { return it }
         }
         @Suppress("DEPRECATION")
         (ex.getParcelable<Parcelable>(Notification.EXTRA_LARGE_ICON) as? Bitmap)?.let { return Icon.createWithBitmap(it) }
